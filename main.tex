@@ -124,8 +124,11 @@ Nakano, Pillen and Sobaje proved the uniform bound $2h-4$~\cite[Theorems 1.2.1 a
 3.5.1]{III}. Their results cover $A_1,A_2,A_3$ at all primes~\cite[Section 5]{I}. The earlier
 counterexamples and the Levi method in \cite{II} leave type $A$ open. In this type the
 conjecture also has a formulation in terms of composition multiplicities for Schur algebras
-and the Mullineux map~\cite[Section 5.3]{R}. For comparison, the preprint~\cite[Theorem 5.1.1]{P} treats $A_4$ at $p=2$. We include an independent calculation of this case in
-Section~\ref{sec:boundary}. No assertion of that preprint is used in the proof.
+and the Mullineux map~\cite[Section 5.3]{R}. For comparison, the type $A$ assertion
+in~\cite[Conjecture 4.2.1]{P} predicts validity at every prime. Theorem~\ref{thm:threshold}
+gives the exact ranks for which this holds. The same preprint proves the case $A_4$ at $p=2$
+in its Theorem~5.1.1. Section~\ref{sec:boundary} checks that case independently. No result of
+the preprint is used in the proof.
 
 The difficulty in~\eqref{eq:restriction} is to distinguish projectives belonging to different
 rational summands in the same linkage class. In the relevant Steinberg tensor product there
@@ -1004,8 +1007,24 @@ particular it makes no extrapolation of a regular character formula to $p<h$. Th
 representation-theoretic identities, the Ext arguments and the deductions for Levi subgroups
 and higher kernels are proved in the text.
 
+\section*{Formalization}
+The Stage-1 Lean~4 certificate \texttt{Donkin} verifies the enumeration of the ten lifts
+in Table~\ref{tab:block}, the values of the PBW counting recurrence and the ranks of
+explicit matrices over $\mathbb F_3$. At $a=00200$ the radical quotient has dimension
+$424$. The transfer has rank $62$, its restriction to the raising kernel has rank $56$
+and the pairing on that kernel has rank $54$. For the stacked lowering composite $B_a$
+of Section~\ref{sec:rank}, Lean proves that $Z_a(\ker K_a)$ has codimension one in
+$Z_a(\ker B_a)$, of dimension $57$. It also verifies the diagonal and scalar dimensions
+in the adjoint calculation and the integer character subtractions giving the excess of two.
+
+Python constructs the matrix entries and changes of basis and checks the 187-weight
+comparison and the positive cases. Identifying the matrix spaces with representations
+and interpreting the ranks as multiplicities require the arguments in the text.
+Theorems~\ref{thm:example} and~\ref{thm:threshold} and Lemmas~\ref{thm:projection}--\ref{thm:exclusion}
+remain outside the formalization.
+
 \section*{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript drafting.
 
 \begingroup
 \small

@@ -1,7 +1,9 @@
 # A counterexample to Donkin's tilting module conjecture in type A
 
-**Qian Peng and Peiwei Wu**  
-December 29, 2026 · [Manuscript](main.pdf) · [LaTeX source](main.tex) · [Verifier](verify.py)  
+**Qian Peng and Peiwei Wu** · v1.0.1 · December 29, 2026
+
+[Manuscript](main.pdf) · [LaTeX source](main.tex) · [Verifier](verify.py) · [Checksums](SHA256SUMS.txt)
+
 Correspondence with [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
 ## The obstruction in rank five
@@ -51,6 +53,12 @@ A successful run ends with `PASS` and exits with status 0. The intermediate coun
 | Section 9 | A second elimination over the field of three elements checks the decisive ranks using the same underlying matrices. |
 
 The script verifies finite ranks, character arithmetic and enumerations. The representation-theoretic interpretation of those ranks, the extension argument, the induction on rank and the passage to higher kernels are proved in the manuscript. The negative calculation uses one restricted highest weight and the full linkage component it requires.
+
+## Stage-1 Lean 4 certificate
+
+The companion `Donkin` project verifies ranks of explicit matrices over the field of three elements. At $00200$ it distinguishes the 56-dimensional image from the 57-dimensional target and proves that their quotient has dimension one. It also verifies the two-sided pairing rank 54, the diagonal and scalar dimensions 6 and 1 in the adjoint calculation, and the integer character subtractions.
+
+The bundle’s `SCOPE.md` maps the exported statements to the paper. Python generates the entries from divided powers, changes coordinates, checks the 187-weight comparison and runs the positive cases. Theorems 1–2 and Lemmas 3–6, including the interpretation of the ranks as multiplicities and the passage to higher kernels, remain outside the formalization.
 
 ## Build and cite
 
