@@ -1,0 +1,1067 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.22in,textheight=9.03in,centering,footskip=27pt]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={A counterexample to Donkin's tilting module conjecture in type A},
+  pdfauthor={Qian Peng and Peiwei Wu},
+  pdfsubject={Tilting modules and projective covers for Frobenius kernels}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\ch}{ch}
+\newcommand{\St}{\mathrm{St}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\dd}{\mathsf{D}}
+\makeatletter
+\renewcommand{\@makecaption}[2]{%
+  \vskip 6pt
+  \centering\small\textbf{#1.}\enspace #2\par}
+\makeatother
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+
+\title{\bfseries\LARGE A counterexample to Donkin's tilting module\\[3pt] conjecture in type A}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
+\date{December 29, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\begin{abstract}
+We disprove Donkin's tilting module conjecture in type $A$. In characteristic three the
+indecomposable tilting module of highest weight $(4,3,4,3,4)$ for $\SL_6$ has three
+indecomposable projective summands over the first Frobenius kernel. One covers $L(0,1,0,1,0)$
+and two cover $L(2,2,0,2,2)$, all with zero Frobenius shift. The same calculation gives a
+costandard module $\nabla(2,2,4,2,2)$ without a good $(3,1)$-filtration. Both failures persist
+in every rank at least five and at every Frobenius kernel. We prove the tilting module
+conjecture in ranks at most four at all primes and in rank five at the prime two. The
+calculation uses divided powers on individual weight spaces of restricted simple modules. In
+the decisive space we distinguish the rank of a pairing on infinitesimal highest vectors from
+its rank on rational highest vectors.
+\end{abstract}
+
+\section{Statements and scope}\label{sec:intro}
+
+Does the indecomposable tilting module of the prescribed highest weight restrict to the
+projective cover of a given restricted simple module?
+In characteristic three the answer in type $A$ changes at rank five. The obstruction already
+occurs in a weight space of dimension $424$ in a restricted simple module.
+
+Let $G=\SL_{n+1}(k)$ over an algebraically closed field of characteristic $p>0$, and put
+$N=n+1$. Take the diagonal torus $T$ and upper unipotent group $U^+$. Let $\Phi$ be the root
+system, $\alpha_i$ its simple roots and $\omega_i$ the corresponding fundamental weights. We
+use fundamental weight coordinates, abbreviating $(0,1,0,1,0)$ to $01010$, for example. Write
+$L(\gamma), T(\gamma), \Delta(\gamma), \nabla(\gamma)$ for the simple, indecomposable tilting,
+Weyl and costandard modules of highest weight $\gamma$. Let $G_r$ be the $r$-th Frobenius
+kernel and $X_r$ the set of $p^r$-restricted dominant weights. For $\lambda\in X_r$ write
+$Q_r(\lambda)$ for the $G_r$-projective cover of $L(\lambda)$ and $\widehat Q_r(\lambda)$ for
+its standard $G_rT$-lift.
+
+Write $[r]$ for Frobenius twist and $\St_r=L((p^r-1)\rho)$ for the Steinberg module, where
+$\rho$ is half the sum of the positive roots. A good filtration has costandard sections. A
+good $(p,r)$-filtration has sections of the form $L(\xi)\otimes\nabla(\nu)^{[r]}$ with $\xi\in
+X_r$ and $\nu$ dominant. Replacing $\nabla$ by $\Delta$ defines the two Weyl filtration
+notions. We use the contravariant duality $\tau$ induced by matrix transpose. It fixes simple
+and indecomposable tilting modules up to isomorphism and exchanges Weyl and costandard
+modules. Let $W$ be the Weyl group and $w_0$ its longest element. In Dynkin coordinates $\rho$
+has every entry one, and $w_0$ negates and reverses a tuple.
+
+For $n,r\ge1$ and a prime $p$, Donkin's assertion $\dd(n,p,r)$ is that, for \emph{all} $\lambda\in X_r$,
+\[
+ T(2(p^r-1)\rho+w_0\lambda)|_{G_r}\simeq Q_r(\lambda).
+\]
+
+\begin{theorem}\label{thm:example}
+For $G=\mathrm{SL}_6$ of type $A_5$ and $p=3$ there is a $G_1T$-isomorphism
+\begin{equation}\label{eq:restriction}
+ T(43434)|_{G_1T}\simeq
+ \widehat Q_1(01010)\oplus\widehat Q_1(22022)^{\oplus 2}.
+\end{equation}
+The two extra copies occur with \emph{zero} Frobenius shift. The dimensions of
+$\widehat Q_1(01010)$, $\widehat Q_1(22022)$ and $X=T(43434)$ are $88\,963\,223\,400$, $286\,978\,140$
+and $89\,537\,179\,680$, respectively. Moreover,
+\begin{equation}\label{eq:extension}
+ \dim\operatorname{Ext}^1_G\big(\Delta(22422)/L(22022),X\big)=1.
+\end{equation}
+The module $\nabla(22422)$ has no good $(3,1)$-filtration, although $\St_1\otimes\nabla(22422)$ has a good filtration.
+\end{theorem}
+
+\begin{theorem}\label{thm:threshold}
+For each $r\ge1$,
+\[
+\begin{aligned}
+ \mathsf D(n,3,r)&\iff n\le4,\\
+ \big(\mathsf D(n,p,r)\text{ for every prime }p\big)&\iff n\le4.
+\end{aligned}
+\]
+Also $\mathsf D(5,2,r)$ holds. Thus the first failing rank is five, and the least failing prime at
+that rank is three. For every $n\ge5$ the implication from a good filtration of $\St_r\otimes
+M$ to a good $(3,r)$-filtration of $M$ fails in characteristic three. Explicit weights are
+given in Section~\ref{sec:propagation}.
+\end{theorem}
+
+Since $43434=2(3-1)\rho+w_0(01010)$, forgetting the torus in~\eqref{eq:restriction} already
+disproves $\dd(5,3,1)$. The positive cases give Humphreys--Verma lifts by restriction. Failure
+of the specified tilting lift leaves open the existence of a different rational lift of the
+projective. The two equivalences classify the ranks in characteristic three and the ranks with
+the all-primes property. They do not classify each pair $(n,p)$ separately or decide the
+proposed uniform range $p\ge h$, where $h=N$ is the Coxeter number.
+
+\subsection*{Background and strategy}
+
+Ballard obtained the lifting bound $3h-3$, Jantzen lowered it to $2h-2$, and Donkin
+established the tilting assertion in the latter range~\cite{D},~\cite[Section 1]{I}. Bendel,
+Nakano, Pillen and Sobaje proved the uniform bound $2h-4$~\cite[Theorems 1.2.1 and
+3.5.1]{III}. Their results cover $A_1,A_2,A_3$ at all primes~\cite[Section 5]{I}. The earlier
+counterexamples and the Levi method in \cite{II} leave type $A$ open. In this type the
+conjecture also has a formulation in terms of composition multiplicities for Schur algebras
+and the Mullineux map~\cite[Section 5.3]{R}. For comparison, the preprint~\cite[Theorem 5.1.1]{P} treats $A_4$ at $p=2$. We include an independent calculation of this case in
+Section~\ref{sec:boundary}. No assertion of that preprint is used in the proof.
+
+The difficulty in~\eqref{eq:restriction} is to distinguish projectives belonging to different
+rational summands in the same linkage class. In the relevant Steinberg tensor product there
+are $62$ copies of the projective with socle $L(22022)$ at shift zero. Of these, $54$ come
+from rational summands of highest weight $22422$. A single other rational summand contributes
+\emph{six} more, the dimension of the diagonal subspace of $\operatorname{End}(k^6)$. The two
+remaining copies belong to $T(43434)$.
+
+We separate these contributions by comparing a pairing on infinitesimal highest vectors with
+its restriction to rational highest vectors. For the positive cases a different comparison is
+needed. We measure how many maps on a simple socle extend to a Weyl module, and compare this
+number with the dimension of the space of rational socle maps. This avoids any assumption that
+the full tensor product is tilting in small characteristic. We use the character quotients
+of~\cite{S2} and \cite{III} and a splitting argument in the spirit of~\cite{S1}.
+
+\section{Weights, projectives and linkage}\label{sec:projectives}
+
+Set $S=(p-1)\rho$, $\St=L(S)$ and write $[j]$ for Frobenius twist. For $a\in X_1$ put
+\[
+ \lambda_a=S+w_0a,\qquad
+ \cQ_a=\widehat Q_1(\lambda_a),\qquad
+ P_a=\St\otimes L(a).
+\]
+For any dominant $y$ write $\cT_y=T(S+y)$. With $\widehat\lambda=2S+w_0\lambda$ for
+$\lambda\in X_1$, we have $\widehat{\lambda_a}=S+a$. The map $a\mapsto\lambda_a$ is an
+involution of the restricted box. The projective $\cQ_a$ has highest weight $S+a$ of
+multiplicity one. It is the injective hull of $L(\lambda_a)$ over $G_1T$.
+
+We use standard Frobenius kernel theory, linkage, the highest weight description of rational
+representations and the tilting tensor product results in \cite[Part II and Appendix E]{J}. In
+particular $\St\otimes T(a)$ is tilting and $G_1$-projective, with unique top summand $\cT_a$.
+The stronger fact that $\cT_a$ is a rational direct summand of $P_a$ follows
+from~\cite[Corollary A]{Pi}, as recorded in \cite[Remark 4.1.4]{S1}. We use the latter fact
+even when the other summands of $P_a$ have unknown filtration properties.
+
+For a rational $G_1$-projective module $Y$ set
+\[
+ M_a(Y)=\Hom_{G_1}(L(\lambda_a),Y)^{[-1]}.
+\]
+The inverse twist refers to the natural $G/G_1$ action. Since projectives are injective and
+the socle determines an injective, we have over $G_1T$
+\begin{equation}\label{eq:covers}
+ Y\simeq\bigoplus_{a\in X_1,\ \eta\in X(T)}
+  (\cQ_a\otimes k_{p\eta})^{\oplus\dim M_a(Y)_\eta}.
+\end{equation}
+Here $k_{p\eta}$ is the one-dimensional module of weight $p\eta$, trivial on $G_1$. The
+multiplicities are constant on Weyl group orbits of $\eta$. Thus every maximal weight of $Y$
+has the form $S+a+p\nu$ with $\nu$ dominant. Indeed each $\eta$ is dominated by its dominant
+conjugate. If the highest weight is $S+x$ with $x$ restricted and the top space is a
+line,~\eqref{eq:covers} contains $\cQ_x$ once. A nonzero dominant shift at $x$ would exceed
+that top, so the full multiplicity space at $x$ is the trivial line. In particular
+$L(\lambda_x)$ occurs as a rational submodule. These are the properties of~\cite[Proposition
+4.1.3]{S1}.
+
+In the rational linkage component of a module with highest weight $S+x$, every possible
+additional dominant label $y=a+p\nu$ satisfies
+\begin{equation}\label{eq:linkage}
+ y<x,\qquad y\in Wx+p\mathbb Z\Phi.
+\end{equation}
+Indeed, the simple $G_1T$-module of highest weight $S+y$ occurs as a composition factor of the
+corresponding projective, by maximality of that weight. A rational simple restricted to $G_1T$
+has factors labelled by its restricted digit and $p$ times weights of its higher part, all in
+its affine dot orbit, by Steinberg's theorem. Finally $S+\rho=p\rho$ and $w\rho-\rho\in\mathbb
+Z\Phi$. This proves~\eqref{eq:linkage}. Throughout, a linkage component means the direct sum
+for one affine dot orbit. In computing a socle space in $P_x$, the label $S+w_0a+p\nu$ is
+linked to $S+y$, so projecting to that component keeps the entire space.
+Condition~\eqref{eq:linkage} allows $\nu=0$.
+
+Write $s(y)=\sum_{z\in Wy}e^z$, counting distinct weights once, and
+\[
+ q_a=\frac{\ch\cQ_a}{\ch\St},
+ \qquad t_a=\frac{\ch\cT_a}{\ch\St}.
+\]
+These are invariant sums with nonnegative integral orbit coefficients and leading term
+$s(a)$~\cite[Section 3.1]{III}. One description uses freeness over
+$\operatorname{Dist}(U^+_1)$. A torus homogeneous free basis exists by lifting a basis modulo
+the augmentation radical. The images of the basis elements under the top distribution give a
+basis of the $U^+_1$-invariants. The character of a free copy divided by its invariant weight
+is $e^{-S}\ch\St$. Hence the coefficient at $z$ in the quotient counts $U^+_1$-invariants of
+weight $S+z$. The same fact follows from baby costandard filtrations. Invariance for $\cQ_a$
+follows also by conjugating its socle by torus normalizer representatives. The support of
+$q_a$ is confined on the dominant chamber to~\eqref{eq:linkage} with equality allowed at the
+top, by baby linkage. In particular if $a$ has no strictly lower linked dominant label then
+$t_a=q_a=s(a)$ and $\cT_a|_{G_1T}=\cQ_a$.
+
+\subsection*{Explicit tests in type $A$}
+
+For $v=(v_1,\ldots,v_{N-1})$ use the lift
+\[
+ v^\circ=(v_1+\cdots+v_{N-1},\,v_2+\cdots+v_{N-1},\ldots,v_{N-1},0).
+\]
+Lifts are defined modulo a common additive integer. To compare $x,y$, align their totals by
+adding a constant to $y^\circ$. A nonintegral constant excludes the root coset. With equal
+totals, the coefficients of $x-y$ on the simple roots are the successive prefix differences.
+The orbit test in~\eqref{eq:linkage} is equality of the multisets of entries modulo $p$. This
+follows by permuting coordinates and subtracting a multiple of $p$ with total zero. All
+dominant $y\le x$ in this lift have nonnegative last coordinate. The enumeration in
+\texttt{linked\_below} chooses a weakly decreasing partition with the prescribed residues,
+prefix bounds and total. The equivalent signature \texttt{residue} sorts $Nv_i^\circ-\sum
+v_j^\circ$ modulo $Np$.
+
+For instance, take $p=3$, $x=21212$ and $y=00200$. The aligned lifts are
+\[
+ (8,6,5,3,2,0)\qquad\text{and}\qquad (5,5,5,3,3,3).
+\]
+Each has three entries congruent to $0$ and three congruent to $2$ modulo $3$.
+The prefix differences are $(3,4,4,4,3)$. Thus this pair is linked and the difference has full
+support. In particular the pair cannot be eliminated by passing to a proper Levi subgroup.
+
+A dominant $\gamma$ is in the closed bottom alcove exactly when $\sum_i\gamma_i+N-1\le p$. It
+is dot regular exactly when the entries of $(\gamma+\rho)^\circ$ are distinct modulo $p$. In
+particular $0$ is regular precisely for $p\ge N$. For $S+x$ the shifted differences are
+congruent to the differences in $x^\circ$. These tests alone do not imply indecomposability.
+
+\section{From Steinberg tensors to small matrices}\label{sec:projection}
+
+Let $V$ be rational and finite dimensional and set $Y=\St\otimes V$. Use
+$E_{ij},F_{ij}=E_{ji}$ for opposite matrix root operators with $i<j$, and parentheses on
+exponents for divided powers. Use a single subscript for a simple root. A primitive vector
+here means an invariant for the indicated unipotent group scheme. In particular a rational
+highest vector is fixed by the full $U^+$.
+
+\subsection{Projection and rational highest vectors}\label{sec:primitive}
+
+To compare the two notions of highest vector we first remove the Steinberg factor. The
+infinitesimal condition then imposes no equations on the remaining weight space. The rational
+condition imposes precisely the higher divided-power equations below.
+
+Choose nonzero highest and lowest vectors $s_+,s_-$ in $\St$. Let $\Omega^\pm$ be products
+over the positive roots of the corresponding positive or negative divided powers of degree
+$p-1$. Each product spans the top distribution of its unipotent kernel. Indeed the ordered
+Poincar\'e--Birkhoff--Witt (PBW) monomial has the maximal possible root height and is
+annihilated on either side by the augmentation ideal. Any ordering gives the same element up
+to a nonzero scalar by the PBW theorem. The Steinberg module is regular for each unipotent
+kernel, generated by the opposite extremal vector. Normalize $\Omega^+s_-=s_+$.
+
+\begin{lemma}\label{thm:projection}
+Projection to the coefficient of $s_+$ induces
+\[
+  (Y^{U^+_1})_{S+z}\ \longrightarrow\ V_z
+\]
+as an isomorphism, with inverse $u(v)=\Omega^+(s_-\otimes v)$. Under it the rational highest vectors are precisely
+\begin{equation}\label{eq:highest}
+ C_z=\bigcap_{i,\ e\ge1}\ker(E_i^{(p^e)}:V_z\to V_{z+p^e\alpha_i}).
+\end{equation}
+The analogous statement holds for $s_-,U^-_1,F_i$.
+\end{lemma}
+
+\begin{proof}
+In the coproduct of $\Omega^+$ only its entire action on the first tensorand can take $s_-$ to
+$s_+$. Thus the proposed map is a right inverse. Tensoring a regular module for a finite Hopf
+algebra with $V$ using the diagonal action gives a free module of rank $\dim V$ by the Hopf
+tensor identity. Its invariants have dimension $\dim V$, proving bijectivity.
+
+On the first-factor string in direction $-\alpha_i$ the terms of $u(v)$ are exactly
+\begin{equation}\label{eq:string}
+ \sum_{j=0}^{p-1} F_i^{(j)}s_+\otimes E_i^{(j)}v.
+\end{equation}
+Indeed the first-factor spaces there are lines, and writing their coefficients as $v_j$,
+annihilation by $E_i$ gives $(p-j)v_j+E_iv_{j-1}=0$ for $1\le j<p$. For $m=p^e\ge p$ the
+vector $E_i^{(m)}u(v)$ remains $U^+_1$-invariant by normality in $U^+$. Its projection is
+$E_i^{(m)}v$. In fact the terms with $j>0$ in~\eqref{eq:string} each have the vanishing factor
+$\binom mj$ from multiplying the divided powers on $V$. Thus~\eqref{eq:highest} is necessary
+and sufficient, since divided powers of degrees $1,p,p^2,\ldots$ generate the distributions of
+each simple root group and the simple root groups generate $U^+$. The opposite proof
+interchanges the two unipotents.
+\end{proof}
+
+\subsection{A product over positive roots}\label{sec:product}
+
+A primitive vector determines a map from a baby Verma module. Only its restriction to the
+simple socle counts towards the projective multiplicity. We compute this restriction by moving
+from the highest to the lowest line one simple reflection at a time.
+
+For each positive root $\beta$ put
+\[
+ D_\beta=\sum_{j=0}^{p-1}(-1)^j F_\beta^{(j)} E_\beta^{(j)}.
+\]
+Let $D$ act by these operators in lexicographic order of the pairs $(i,j)$, \emph{first}
+$(1,2)$, then $(1,3)$, and so on. Each step preserves the weight. In a displayed product of
+endomorphisms the first step is the rightmost factor.
+
+\begin{lemma}\label{thm:transfer}
+Projecting $\Omega^-u(v)$ onto the coefficient of $s_-$ gives $Dv$, up to a common nonzero
+scalar. For $z=a+p\eta$ with $a\in X_1$ and any weight $\eta$,
+\begin{equation}\label{eq:multiplicity}
+ r_z:=\rk(D|V_z)=\dim M_a(Y)_\eta .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Starting with the ordered list $1,\ldots,N$, successively exchange the adjacent entries
+labelled by the listed pairs. This moves $1$ to the end, then $2$ to the penultimate position
+and eventually reverses the whole list. At each step $\beta$ is simple in the current positive
+system. Acting by $F_\beta^{(p-1)}$ takes a primitive vector for the current unipotent kernel
+to one for the next. The unipotent subgroup for the common positive roots is the unipotent
+radical of the corresponding minimal parabolic and is normalized by the rank-one group. The
+new simple negative root kills the result at the kernel level by the top power relation.
+
+Use the extremal Steinberg vector $s$ of the current chamber and $F_\beta^{(p-1)}s$ for the
+next. To obtain its coefficient only the string~\eqref{eq:string} for $\beta$ can contribute.
+The term indexed by $j$ gives
+\[
+ \binom{p-1}{j}F_\beta^{(j)}E_\beta^{(j)}v
+ =(-1)^jF_\beta^{(j)}E_\beta^{(j)}v .
+\]
+Iteration proves the projection formula. In particular no division by $p$ is involved.
+
+For the rank assertion take the baby highest weight module $Z(S+z)$, induced as a distribution
+module from the positive Borel kernel, retaining the torus grading. Its generating vector
+$v_0$ is $U^+_1$-primitive. The baby module is regular over the negative unipotent kernel.
+Every nonzero submodule contains its unique negative primitive line, spanned by $\Omega^-v_0$.
+Indeed a module for this local distribution algebra has nonzero invariants, and the regular
+module has a one-dimensional invariant space. The submodule generated by that line is
+therefore simple and is the socle. Its lowest weight is
+\[
+ -S+z=w_0\lambda_a+p\eta,
+\]
+so the socle is $L(\lambda_a)\otimes k_{p\eta}$. Mapping $v_0$ to arbitrary primitive vectors
+in $Y$ gives all maps from $Z(S+z)$. Restriction to its socle is onto because $Y$ is
+$G_1T$-injective. Evaluation on the lowest line determines a socle map, and opposite
+projection is injective there by Lemma~\ref{thm:projection}. This
+proves~\eqref{eq:multiplicity}.
+\end{proof}
+
+In particular, any $U^+_1$-primitive vector of weight $S+z$ belongs to the linkage component
+specified by that weight. This follows by mapping the baby module with simple head of that
+weight to the given vector and using linkage. Thus one may compute~\eqref{eq:highest}
+and~\eqref{eq:multiplicity} in the full tensor product for a label in the required component.
+
+\subsection{Two more ranks and a restriction map}\label{sec:comparison}
+
+Suppose $y=a+p\nu$ with $\nu$ dominant. Put
+\[
+ h_y=\dim D(C_y),\qquad
+ y'=a+pw_0\nu,\qquad
+ f_y=\rk\left(
+     (F_i^{(p^e)})_{i,e\ge1}\big|_{D(V_{y'})}\right).
+\]
+The last operator stacks all simple indices and all $e\ge1$. Then
+\begin{equation}\label{eq:maps}
+ \dim\Hom_G(\Delta(\nu),M_a(Y))=r_y-f_y.
+\end{equation}
+Indeed a representative of $w_0$ takes highest vectors of weight $\nu$ to lowest vectors of
+weight $w_0\nu$. Evaluate a $G_1$-map on a fixed lowest vector of $L(\lambda_a)$. This is an
+injective $U^-$-equivariant evaluation on the twisted multiplicity space, since $U^-$ fixes
+that vector. By Lemma~\ref{thm:transfer} its image at the opposite weight projects to
+$D(V_{y'})$. The opposite form of Lemma~\ref{thm:projection} now proves~\eqref{eq:maps}.
+
+The rank $h_y$ is the dimension of the image of
+\begin{equation}\label{eq:restrict}
+\begin{aligned}
+ \Hom_G(\Delta(S+y),Y)
+ &\longrightarrow\Hom_G(L(\lambda_a)\otimes\Delta(\nu)^{[1]},Y)\\
+ &\simeq\Hom_G(\Delta(\nu),M_a(Y)).
+\end{aligned}
+\end{equation}
+We construct the inclusion that induces~\eqref{eq:restrict}. The module
+$B=\cT_a\otimes\Delta(\nu)^{[1]}$ is Weyl filtered. It is a summand of
+$T(a)\otimes\St\otimes\Delta(\nu)^{[1]}$, where the last two factors together are
+$\Delta(S+p\nu)$ by the Steinberg tensor identity for Weyl modules. The top section
+$\Delta(S+y)$ embeds in $B$ with Weyl filtered quotient by the ordering of a Weyl filtration.
+The top vector generates under $G_1T$ an image of $Z(S+y)$ in $B$. Its bottom line survives.
+In the larger tensor product, the coefficient of $s_-$ after applying $\Omega^-$ to the top is
+a nonzero multiple of the other two highest vectors tensored together. Thus the baby socle
+maps to the unique $L(\lambda_a)$ in $\cT_a$ tensored with the twisted highest line of
+$\Delta(\nu)$. The rational span of this copy of $L(\lambda_a)$ is
+$L(\lambda_a)\otimes\Delta(\nu)^{[1]}$, contained in $\Delta(S+y)$. For the span assertion one
+can act on the second highest line by all $g\in G(k)$ since the full first factor is already
+present. This constructs~\eqref{eq:restrict}. Evaluation on the baby bottom line determines
+its restriction, so Lemmas~\ref{thm:projection} and~\ref{thm:transfer} give image dimension
+$h_y$. In particular $h_y\le r_y-f_y$. Equality is inherited by every rational direct summand,
+by additivity of~\eqref{eq:restrict}.
+
+For $V=L(x)$ equip both factors of $Y$ with nondegenerate contravariant forms for transpose
+duality $\tau$. Weight spaces are mutually orthogonal. On the primitive vectors the product
+form satisfies
+\begin{equation}\label{eq:pairing}
+ (u(v),u(w))_Y=c\,(v,Dw)_V,\qquad c\ne0,
+\end{equation}
+by moving $\Omega^+$ from the first argument to the second and projecting to $s_-$. The
+reversed order of the transposed product merely changes the chosen normalization of the top
+distribution. Define $g_y$ to be the rank of the right hand pairing on $C_y\times C_y$.
+
+\begin{lemma}\label{thm:pairing}
+When the linkage component under consideration is tilting, $g_y$ is the rational summand
+multiplicity of $\cT_y$ there.
+\end{lemma}
+
+\begin{proof}
+The form stays nondegenerate on the component since $\tau$ fixes simple labels.
+By~\eqref{eq:highest} and~\eqref{eq:pairing} the rank is that of composition from
+$\Delta(S+y)$ through the component to $\nabla(S+y)$, valued in a one-dimensional space. This
+pairing adds over indecomposable summands. For $\delta=S+y$ and a tilting summand $A$, any map
+$\Delta(\delta)\to A$ extends across $T(\delta)$ and any $A\to\nabla(\delta)$ lifts to
+$T(\delta)$, by Weyl versus good filtration Ext vanishing. A nonzero composition gives an
+endomorphism of $T(\delta)$ nonzero on its top weight line. It is invertible by Fitting's
+lemma, so $T(\delta)$ splits off $A$. Conversely on $T(\delta)$ the pairing has rank one by
+its top line and the canonical inclusion and projection. This proves the claim.
+\end{proof}
+
+\section{A criterion that rules out a projective summand}\label{sec:criterion}
+
+The equality $h_y=r_y-f_y$ says that every rational socle map in~\eqref{eq:restrict} extends.
+In the next lemma these extensions produce a rational splitting. This permits a finite proof
+of the positive cases without computing an entire tilting character.
+
+\begin{lemma}\label{thm:exclusion}
+Let $a,x\in X_1$, $a\ne x$, and assume $\cT_a|_{G_1}=\cQ_a|_{G_1}$. Suppose that for every
+dominant $\nu$ the map~\eqref{eq:restrict} for $Y=\cT_x$ is onto. Then $M_a(\cT_x)=0$. It
+suffices to check $h_y=r_y-f_y$ in $P_x$ for those $y=a+p\nu$ for which the target could be
+nonzero.
+\end{lemma}
+
+\begin{proof}
+Put $A=\cT_a$, $X=\cT_x$, $M=M_a(X)$ and $H=\Hom_{G_1}(A,X)^{[-1]}$. Restriction along
+$L(\lambda_a)\hookrightarrow A$ gives
+\[
+ 0\longrightarrow K\longrightarrow H\longrightarrow M\longrightarrow 0
+\]
+by $G_1$-injectivity of $X$. The Lyndon--Hochschild--Serre spectral sequence gives, for every
+dominant $\nu$ and $i>0$,
+\[
+ \Ext^i_G(\Delta(\nu),H)
+ =\Ext^i_G(A\otimes\Delta(\nu)^{[1]},X)=0.
+\]
+Here the higher kernel cohomology vanishes by injectivity, and the module in the first
+argument on the right is Weyl filtered as in Section~\ref{sec:comparison}. Thus $H$ has a good
+filtration. Every map $\Delta(S+y)\to X$ extends to $A\otimes\Delta(\nu)^{[1]}$ because the
+quotient is Weyl filtered. Surjectivity of~\eqref{eq:restrict} therefore implies surjectivity
+of $\Hom_G(\Delta(\nu),H)\to\Hom_G(\Delta(\nu),M)$. Consequently $\Ext^1_G(\Delta(\nu),K)=0$
+for every $\nu$. The good filtration criterion gives a good filtration on $K$, and the long
+exact sequence then gives one on $M$.
+
+We explain why $M$ is also Weyl filtered. On $G_1$-maps pair $A\to X$ with $X\to A$ by taking
+their composition modulo the radical of $\operatorname{End}_{G_1}(A)$. The residue field is
+$k$, identified by the action on the simple socle of $A$. The pairing is $G$-invariant under
+conjugation, since $G$ preserves the radical and acts trivially on scalars. In a $G_1$
+decomposition $X=A^{\oplus m}\oplus X'$ with no $A$ in $X'$, it reduces to row times column on
+the $m$ residue coordinates. Compositions through $X'$ vanish in the residue field, since an
+invertible composition would split off $A$. The left kernel consists exactly of maps vanishing
+on the socle of $A$, since $X'$ contains no copy of that simple in its socle. The left
+quotient is $M^{[1]}$. Transpose duality, using $\tau A\simeq A$ and $\tau X\simeq X$,
+interchanges the two spaces and their radicals. More explicitly, transposing a map conjugated
+by $g$ gives the transposed map conjugated by $(g^{\mathsf t})^{-1}$. Hence this perfect
+pairing of quotients gives a nondegenerate contravariant pairing on $M$ after untwisting. Thus
+$\tau M\simeq M$ and $M$ is tilting.
+
+Now $\Ext^1_G(M,K)=0$ splits the sequence rationally. Evaluation of a section yields
+\[
+ A\otimes M^{[1]}\longrightarrow X .
+\]
+This is injective on the entire $G_1$-socle of its source by construction, hence injective.
+Its source is tilting by the tensor argument of Section~\ref{sec:comparison} and its dual. It
+accounts for all copies of $A$ over $G_1$. The inclusion splits over $G$ by \cite[Lemma
+4.2.1]{S1}. Indeed dualizing gives a surjection to the same source whose kernel over $G_1$
+contains no summand of type $A$, so the kernel misses the image by its socle.
+Indecomposability of $X$ and its distinct compulsory projective $\cQ_x$ force $M=0$. The last
+assertion follows from additivity of~\eqref{eq:restrict} and the summand property in
+Section~\ref{sec:projectives}.
+\end{proof}
+
+Two reductions will be useful.
+\begin{enumerate}
+\item If $x-y$ is supported on a proper set $J$ of simple roots and the tilting conjecture
+holds for the corresponding Levi,~\cite[Proposition 3.2.1]{III} gives equal coefficients at
+$y$ in $t_x$ and $q_x$. A copy of $\cQ_a\otimes k_{p\nu}$ would add one at its own top in the
+quotient, with all contributions nonnegative. Thus for $y\ne x$ the target
+in~\eqref{eq:restrict} for $\cT_x$ vanishes.
+\item If for every simple root $(y+p\alpha_i)^+\nleq x$, with superscript $+$ denoting
+dominant rearrangement, all raising operators in~\eqref{eq:highest} vanish on $L(x)_y$. Indeed
+if $y+p^e\alpha_i$ were a weight, both it and $y$ would lie in the convex hull of $Wx$. Their
+segment contains $y+p\alpha_i$, whose dominant rearrangement would then be dominated by $x$
+since it is also in $x+\mathbb Z\Phi$. Thus $h_y=r_y$ and surjectivity follows
+from~\eqref{eq:maps}--\eqref{eq:restrict}.
+\end{enumerate}
+
+\section{The calculation in characteristic three}\label{sec:calculation}
+
+Take $N=6$, $p=3$ and
+\[
+ x=21212,\quad a=00200,\quad b=10201,\quad c=01210,\quad
+ \theta=10001.
+\]
+Then $S=22222$, $\lambda_x=01010$, $\lambda_a=22022$ and $S+x=43434$. Let $P$ be the linkage
+component of $S+x$ in $P_x$. Table~\ref{tab:block} gives \emph{all} dominant labels $y\le x$
+in this orbit, with $\ell_y=\dim L(x)_y$. The last column is the coefficient of $s(y)$ in
+$q_x$. Section~\ref{sec:linear} specifies how to reproduce every rank and coefficient.
+
+\begin{table}[!htb]
+\centering\small
+\caption{All dominant $y\le x$ in $Wx+3\mathbb Z\Phi$.}\label{tab:block}
+\vspace{4pt}
+\setlength{\tabcolsep}{9pt}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+$y$ & $\ell_y$ & $r_y$ & $g_y$ & $[s(y)]\,q_x$ \\
+\midrule
+$00200$ & $424$ & $62$ & $54$ & $25$ \\
+$00400$ & $31$ & $31$ & $31$ & $0$ \\
+$01032$ & $8$ & $6$ & $6$ & $2$ \\
+$01210$ & $80$ & $33$ & $33$ & $4$ \\
+$10023$ & $25$ & $13$ & $13$ & $5$ \\
+$10201$ & $190$ & $31$ & $31$ & $11$ \\
+$21212$ & $1$ & $1$ & $1$ & $1$ \\
+$23010$ & $8$ & $6$ & $6$ & $2$ \\
+$30203$ & $3$ & $1$ & $1$ & $2$ \\
+$32001$ & $25$ & $13$ & $13$ & $5$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $a$ the baby weight space used to present $L(x)_a$ has dimension $1282$. The simple
+quotient has dimension $424$ there. The stacked raising map has rank $99$, and
+\begin{equation}\label{eq:witness}
+ (r_a,h_a,g_a,f_a)=(62,56,54,5).
+\end{equation}
+The number $r_y$ is the dimension of one \emph{weight space} of a multiplicity module. To
+interpret $g_y$ as a number of rational direct summands via Lemma~\ref{thm:pairing}, we must
+first show that $P$ is tilting.
+
+\subsection{\texorpdfstring{Verification that $P$ is tilting}{Verification that the linkage component is tilting}}\label{sec:good}
+
+Let $\chi(\delta)$ denote the signed Weyl character at an arbitrary integral weight. Using the
+alternant identity for multiplication by an invariant character, the part in this linkage
+class is
+\begin{equation}\label{eq:character}
+ \ch P=\sum_y\ell_y\sum_{z\in Wy}\chi(S+z)
+ =\ch\St\sum_y\ell_y s(y).
+\end{equation}
+The sums over $y$ use precisely the rows of Table~\ref{tab:block}. Indeed for any weight $z$
+of $L(x)$ its dominant conjugate is dominated by $x$, and the dot orbit of $S+z$ is determined
+by the unshifted orbit of $z$ modulo $p\mathbb Z\Phi$. Weyl characters at dominant weights
+form an integral basis respecting linkage. Thus projecting the character keeps exactly the
+indicated terms.
+
+To expand~\eqref{eq:character}, sort the entries of $p\rho^\circ+z^\circ$ into decreasing
+order, taking zero for a repetition and the permutation sign otherwise. Subtract $p$ from each
+consecutive difference of the sorted list to obtain the new label $z'$ for the dominant weight
+$S+z'$. A common additive constant in the lift is harmless. Independently, for each $z$ in the
+displayed orbits with $S+z$ dominant compute
+\[
+ \dim\Hom_G(\Delta(S+z),P)=\ell_{z^+}-\rk(E_i^{(p^e)})_{i,e\ge1}|_{L(x)_z}
+\]
+by Lemma~\ref{thm:projection}. There are no other possible nonzero Hom spaces. The calculation
+\texttt{block\_check} verifies that the character expansion has exactly the same set of
+weights and that every coefficient equals this Hom dimension. There are 187 weights, 113 up to
+diagram reversal, with coefficient sum 9112 and total dimension $973\,429\,850\,880$. Diagram
+reversal preserves $x$ and intertwines the simple raising tests by the graph automorphism.
+
+For completeness, work in a finite saturated highest weight ideal containing the weights
+involved. The Euler pairing with $\Delta(\delta)$ is the coefficient of $\chi(\delta)$, by Ext
+orthogonality with costandards. If any first Ext from a standard to $P$ is nonzero, take a
+maximal such $\delta$. The kernel of the canonical surjection from the projective cover of
+$L(\delta)$ onto $\Delta(\delta)$ is filtered by strictly higher standards. Descending
+induction on those higher weights and dimension shifting show that every Ext of degree at
+least two from $\Delta(\delta)$ to $P$ is zero. The Euler coefficient would then be strictly
+smaller than the Hom dimension, contrary to the calculation. This proves a good filtration by
+the highest weight criterion. The argument can be made entirely in the finite ideal since
+first extensions stay in it. Transpose duality preserves $P$, so it is tilting.
+
+\subsection{Locating the two extra summands}\label{sec:locate}
+
+By Lemma~\ref{thm:pairing} the rational summands of $P$ are $\cT_y$ with multiplicities $g_y$.
+This list is exhaustive because all summands are $G_1$-projective and~\eqref{eq:covers} forces
+any highest weight to be $S+y$ with $y$ dominant. For $y=d+p\nu$, each such summand uses one
+copy of $\cQ_d\otimes k_{p\nu}$ at its top, and the whole orbit of $\nu$ by symmetry. At every
+row other than $a$ this uses all $r_y$ copies. The only possible excess is at the unshifted
+row $a$.
+
+We identify the lower summands explicitly.
+\begin{enumerate}
+\item The linked dominant labels at or below $a,b,c$ are respectively $\{a\}$, $\{a,b\}$ and
+$\{a,b,c\}$. At every strict pair $(u,y)$ in these lists the calculation for $P_u$ gives
+\[
+   \begin{array}{crrr}\toprule
+    (u,y)&\dim L(u)_y&r_y&h_y\\ \midrule
+    (b,a)&9&6&6\\
+    (c,a)&9&3&3\\
+    (c,b)&3&1&1\\ \bottomrule
+   \end{array}
+\]
+   In particular $\cT_a$ restricts to $\cQ_a$, and Lemma~\ref{thm:exclusion} successively
+gives the analogous result for $b,c$. No nonzero dominant shift occurs in these three lists.
+
+\item Each of the five rows $00400,01032,10023,23010,32001$ is $d+3\omega_i$ with $d\ne a$ and
+no strictly lower linked dominant label for $d$. Its tilting module is $\cT_d\otimes
+L(\omega_i)^{[1]}$ and uses only projectives of type $d$. Here the fundamental modules are
+minuscule. For this tensor assertion, whenever $\cT_d$ restricts to $\cQ_d$, the module
+$\cT_d\otimes T(\nu)^{[1]}$ is tilting by the argument in Section~\ref{sec:comparison}. It is
+indecomposable because its entire $G_1$-socle is $L(\lambda_d)\otimes T(\nu)^{[1]}$, with
+indecomposable multiplicity module. Any nonzero rational summand would have nonzero
+$G_1$-socle. This proves the assertion also for the next row.
+
+\item The remaining lower row is $30203=a+3\theta$, of multiplicity one. Here
+$T(\theta)=\operatorname{End}(k^6)$ with the conjugation action. Indeed the tensor of the
+natural module and its dual is tilting, with Weyl factors $\Delta(\theta)$ and $k$ once each
+by the Weyl character formula. Its equivariant endomorphism space has dimension two by Weyl
+and good filtration orthogonality. A basis is the identity and
+$B\mapsto\operatorname{tr}(B)I$. The second is nonzero with square zero since $3\mid6$, making
+this algebra local. Hence this tilting module is indecomposable. It has each root as a weight
+once and weight zero six times. Thus $\cT_{30203}=\cT_a\otimes T(\theta)^{[1]}$ contributes
+exactly six unshifted copies at $a$.
+\end{enumerate}
+
+The 54 copies of $\cT_a$ and the six copies just found leave
+\[
+ r_a-g_a-6g_{30203}=62-54-6=2.
+\]
+They must belong to the single $\cT_x$. There are no unused copies at any other dominant
+label, so~\eqref{eq:covers} proves~\eqref{eq:restriction}. In particular the failure is
+invisible to a test requiring the extra shift to be nonzero.
+
+\subsection{Character and dimension check}\label{sec:dimension}
+
+Formula~\eqref{eq:covers} gives a second computation of the excess via characters. For a
+restricted top $u$ let $r_y(u)$ refer to $P_u$. In its top linkage component the identity
+corresponding to~\eqref{eq:character} and decomposition~\eqref{eq:covers} give
+\begin{equation}\label{eq:subtraction}
+ q_u=\sum_{y\le u}\dim L(u)_y\,s(y)-
+ \sum_{\substack{y<u\\y=d+p\nu}}r_y(u)\,q_d\,s(p\nu).
+\end{equation}
+In both sums the labels are dominant and linked in the unshifted sense. The second sum uses
+$d\in X_1$ and dominant $\nu$. The coefficient is for one member of the shift orbit, and the
+product expands the entire orbit. In particular it must not be multiplied again by the orbit
+size. For the lower restricted labels we get
+\[
+ q_a=s(a),\quad q_b=s(b)+3s(a),\quad
+ q_c=s(c)+2s(b)+3s(a).
+\]
+The restricted remainders $d$ of the five rows in step 2 have $q_d=s(d)$. Substitution gives
+the last column of Table~\ref{tab:block}. Alternatively, subtract the characters of all the
+lower \emph{rational} summands in Section~\ref{sec:locate} from~\eqref{eq:character}, divided
+by the Steinberg character. For $30203$ the product in this subtraction is
+$q_a(s(3\theta)+6)$. This gives $t_x=q_x+2s(a)$, comparing every coefficient. The two
+subtractions use the same simple weight spaces but different multiplicity ranks.
+
+Since $\dim\St=3^{15}$, evaluation at the identity gives
+\[
+\begin{array}{crr}\toprule
+ \text{module}&\text{dimension divided by }3^{15}&\text{dimension}\\ \midrule
+ \cQ_x &6200&88\,963\,223\,400\\
+ \cQ_a &20&286\,978\,140\\
+ \cT_x &6240&89\,537\,179\,680\\ \bottomrule
+\end{array}
+\]
+
+\section{\texorpdfstring{A costandard module without a good $(3,1)$-filtration}{A costandard module without a good (3,1)-filtration}}\label{sec:filtration}
+
+Let $X=\cT_x$, $A=\cT_a$, $\mu=22022$ and $D_0=\Delta(S+a)=\Delta(22422)$. The top inclusion
+$D_0\hookrightarrow A$ contains $L(\mu)$ by Section~\ref{sec:comparison}. Since
+$A|_{G_1}=\cQ_a|_{G_1}$, the $G_1$-socle of $D_0$ is exactly $L(\mu)$.
+
+Consider the restriction from $D_0$ to $L(\mu)$ in~\eqref{eq:restrict} for $P$.
+By~\eqref{eq:maps} and~\eqref{eq:witness} its target has dimension $62-5=57$ and its image has
+dimension $56$. It has the same ranks as for $P_x$, because both source modules are in the
+indicated linkage component. All rational summands other than $X$ contribute a total of 55
+dimensions to the target, all in the image. Indeed each copy of $A$ contributes one, extended
+by the top inclusion. The module $A\otimes T(\theta)^{[1]}$ contributes the one invariant line
+of scalar endomorphisms, also extended by tensoring the top inclusion with the identity
+matrix. All other summands have zero target by~\eqref{eq:covers} and Section~\ref{sec:locate}.
+Thus
+\[
+ \dim\Hom_G(L(\mu),X)=2,\qquad
+ \rk\big(\Hom_G(D_0,X)\to
+   \Hom_G(L(\mu),X)\big)=1.
+\]
+Since $\Ext^1_G(D_0,X)=0$ by the good filtration on $X$, we have an exact sequence
+\[
+ \Hom_G(D_0,X)\longrightarrow \Hom_G(L(\mu),X)
+ \longrightarrow \Ext^1_G(D_0/L(\mu),X)\longrightarrow 0.
+\]
+The last nonzero space has dimension $2-1=1$, proving~\eqref{eq:extension}.
+
+By~\eqref{eq:restriction}, the modules $\Hom_{G_1}(L(\xi),X)^{[-1]}$ for $\xi\in X_1$ are zero
+or direct sums of trivial modules. Indeed~\eqref{eq:restriction} specifies the torus shifts,
+and a rational module whose only weight is zero has trivial action since all root groups act
+trivially. It follows by the same spectral sequence as in Lemma~\ref{thm:exclusion} that
+\[
+ \Ext^1_G(L(\xi)\otimes\Delta(\nu)^{[1]},X)
+ \simeq
+ \Ext^1_G(\Delta(\nu),
+       \Hom_{G_1}(L(\xi),X)^{[-1]})=0
+\]
+for all dominant $\nu$. If $D_0$ had a Weyl $(3,1)$-filtration, its first nonzero submodule
+would be of the form $L(\xi)\otimes\Delta(\nu)^{[1]}$. This is semisimple over $G_1$, so
+simplicity of the socle forces this submodule to be $L(\mu)$. The quotient would have the
+remaining filtration, contradicting~\eqref{eq:extension} by the displayed vanishing and the
+long exact sequence. Applying $\tau$, we conclude that $\nabla(22422)$ has no good
+$(3,1)$-filtration. Both $\St$ and $\nabla(22422)$ have good filtrations, so their tensor
+product has one by the tensor product theorem for good filtrations. This proves
+Theorem~\ref{thm:example}, including the specific failing implication.
+
+\section{Establishing the lower rank boundary}\label{sec:boundary}
+
+We give all the finite tests for $r=1$. Start with the known cases $A_1,A_2$~\cite{I}. Process
+$A_3$, then $A_4$, then $A_5$ at 2. At each prime the proper Levi factors needed in
+Section~\ref{sec:criterion} have smaller type A ranks. Products and the central torus cause no
+difficulty, since on the derived factors the highest weight modules are exterior tensor
+products and the central character just records the torus grading.
+
+For $A_4$ at $p=h=5$, we use~\cite[Proposition 2.4.1]{I}. Translation reduces the test to
+$\lambda_x\in X_1\cap W_p\cdot0$, with $W_p=W\ltimes p\mathbb Z\Phi$, equivalently $x\in
+WS+p\mathbb Z\Phi$ since $\lambda_x+\rho=p\rho+w_0x$ and $w_0S=-S$. There are $4!=24$ such
+$x$. In fact, for $N=p=5$ the entries of $x^\circ$ modulo five form a permutation of the
+residues ending in zero. The consecutive differences modulo five recover a unique restricted
+tuple from each such permutation. The total is a multiple of five and an alignment preserves
+the full residue set. All remainders $a$ from $y=a+5\nu$ used in the test are again in this
+set, as also checked individually. This ensures the induction below stays within the tested
+class.
+
+For all other rows use every restricted $x$. Induct within each row on $|x|=\sum_i x_i$. For
+any $a\ne x$ with a possible nonzero $M_a(\cT_x)$ there is a dominant weight $\nu$ of that
+module. Its label satisfies~\eqref{eq:linkage}. The first reduction of
+Section~\ref{sec:criterion} excludes all labels with a zero coefficient in $x-y$ on the simple
+roots. If all coefficients are positive, pairing with the highest coroot gives
+\[
+ |x|>|y|=|a|+p|\nu|\ge |a|.
+\]
+Indeed the pairing of the highest coroot with a sum of simple roots in type A of rank at least
+two is the sum of its two endpoint coefficients. Thus $\cT_a$ is already known to restrict
+indecomposably. For this $a$ check~\eqref{eq:restrict} for \emph{every} possible dominant
+$\nu$, including zero. Labels off~\eqref{eq:linkage} and labels on proper Levi faces have zero
+target for $\cT_x$. The remaining labels use the second reduction of
+Section~\ref{sec:criterion} or the equality $h_y=r_y-f_y$ in $P_x$. Lemma~\ref{thm:exclusion}
+finishes the induction. This reasoning does not assume that $P_x$ has a good filtration.
+
+The counts in Table~\ref{tab:sweep} are produced by \texttt{rank\_sweep}. The columns count
+tested tops, strict linked pairs, pairs of full support, those of full support with $\nu\ne0$,
+full-support pairs surviving the raising test, and matrix tests after simultaneous diagram
+reversal. For $A_3$ these are consistency checks of a previously known result.
+
+\begin{table}[!htb]
+\centering\small
+\caption{Tests for the first Frobenius kernel in the positive cases.}\label{tab:sweep}
+\vspace{4pt}
+\setlength{\tabcolsep}{5.5pt}
+\begin{tabular}{@{}ccrrrrrr@{}}
+\toprule
+Type & $p$ & Tops & Strict & Full & Full, $\nu\ne0$ & Raising & Matrices \\
+\midrule
+$A_3$ & $2$ & $8$ & $1$ & $1$ & $0$ & $0$ & $0$ \\
+$A_3$ & $3$ & $27$ & $15$ & $9$ & $0$ & $1$ & $1$ \\
+$A_3$ & $5$ & $125$ & $149$ & $87$ & $1$ & $10$ & $7$ \\
+\addlinespace[3pt]
+$A_4$ & $2$ & $16$ & $7$ & $3$ & $0$ & $1$ & $1$ \\
+$A_4$ & $3$ & $81$ & $145$ & $60$ & $2$ & $21$ & $13$ \\
+$A_4$ & $5$ & $24$ & $337$ & $197$ & $35$ & $60$ & $35$ \\
+\addlinespace[3pt]
+$A_5$ & $2$ & $32$ & $37$ & $12$ & $0$ & $7$ & $5$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:exceptions} lists all representatives where $h_y<r_y$. These require comparing
+with the rational target, since the whole weight space of $M_a$ need not be highest.
+
+\begin{table}[!htb]
+\centering\small
+\caption{All tested representatives with $h_y<r_y$ in the positive cases.}\label{tab:exceptions}
+\vspace{4pt}
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}ccccrrr@{}}
+\toprule
+Type & $p$ & $x$ & $y$ & $r_y$ & $h_y$ & $f_y$ \\
+\midrule
+$A_4$ & $3$ & $2222$ & $0110$ & $29$ & $25$ & $4$ \\
+\addlinespace[3pt]
+$A_4$ & $5$ & $3443$ & $1111$ & $361$ & $349$ & $12$ \\
+$A_4$ & $5$ & $4444$ & $1111$ & $551$ & $443$ & $108$ \\
+$A_4$ & $5$ & $4444$ & $1116$ & $183$ & $171$ & $12$ \\
+$A_4$ & $5$ & $4444$ & $2112$ & $149$ & $137$ & $12$ \\
+\addlinespace[3pt]
+$A_5$ & $2$ & $11111$ & $00100$ & $34$ & $24$ & $10$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each row has $r_y-h_y=f_y$, whereas~\eqref{eq:witness} has $r_a-h_a=6>5=f_a$. Together
+with~\cite[Theorem 3.5.1]{III} for $p\ge 2h-4$ this proves the claimed positive first-kernel
+assertions. In particular $A_4$ requires no additional prime since its bound is six.
+
+\section{Higher ranks and Frobenius kernels}\label{sec:propagation}
+
+At $p=3$ and $n\ge5$ write $x_n=(2,1,2,1,2,0,\ldots,0)$ and $a_n=(0,0,2,0,0,\ldots,0)$, both
+of length $n$ with the indicated first five entries. Equivalently $a_n=2\omega_3$. Use the
+first five simple roots as a Levi subsystem. For $n>5$ the top Levi face of $\cT_{x_n}$ is the
+tilting module of the same top weight for this Levi. The analogous face of $\cQ_{x_n}$ is the
+projective with that top for the Levi \cite[Propositions 1.5(ii) and 2.7]{D},~\cite[Theorems
+2.5.1 and 2.6.1, Remark 2.6.2]{II}. These faces are obtained by keeping weights differing from
+the top by sums of simple roots in the subsystem. Equality over $G_1T$ would imply equality of
+the faces and contradict~\eqref{eq:restriction} on the derived group $\SL_6$. Equality over
+$G_1$ alone would give the same contradiction by the compulsory copy in~\eqref{eq:covers}.
+Consequently $\lambda_n=S+w_0x_n$ is a failing weight for each $n\ge5$. The reversal in $w_0$
+is for the \emph{whole} group.
+
+For $q=3^{r-1}$ define
+\[
+ \lambda_{n,r}=(q-1)\rho+q\lambda_n,\qquad
+ \widehat\lambda_{n,r}=(3^r-1)\rho+q x_n.
+\]
+The first weight is $3^r$-restricted and the second is $2(3^r-1)\rho+w_0\lambda_{n,r}$. The
+Steinberg tensor formula~\cite[Lemma E.9]{J} gives
+\[
+ T(\widehat\lambda_{n,r})\simeq
+ \St_{r-1}\otimes T(S+x_n)^{[r-1]},
+\]
+with $\St_0=k$. A $G_1$-decomposition of $T(S+x_n)$ before twisting pulls back along $G_r\to
+G_1^{(r-1)}$ and remains a nontrivial decomposition after tensoring. Conversely, in every
+positive case the result for $G_1$ at all restricted weights implies the result for all $G_r$
+by \cite[Proposition 2.2.2]{I}. This uses the successive restricted digits and the tilting
+tensor theorem when the first factor restricts indecomposably. Hence
+Theorem~\ref{thm:threshold} holds for tilting modules. In the positive cases one also gets the
+implication from good $(p,r)$-filtration of $M$ to good filtration of $\St_r\otimes M$ by
+\cite[Theorem 9.4.1]{KN} and \cite[Section 1]{S1}.
+
+For the filtration counterexamples put
+\[
+ \delta_{n,r}=(3^r-1)\rho+3^{r-1}a_n .
+\]
+For $n=5$ the costandard Steinberg identity gives
+\[
+ \nabla(\delta_{5,r})=\St_{r-1}\otimes\nabla(22422)^{[r-1]}.
+\]
+For $r>1$ this module is isotypic with simple type $\St_{r-1}$ over $G_{r-1}$. All
+subquotients have the same property. On this subcategory the functor
+$\Hom_{G_{r-1}}(\St_{r-1},-)^{[-(r-1)]}$ is exact, by semisimplicity on restriction, and
+undoes the displayed tensor operation by evaluation. In any possible good $(3,r)$-section
+$L(\xi)\otimes\nabla(\nu)^{[r]}$ the first $r-1$ digits of $\xi$ must all be Steinberg digits
+by the simple tensor product theorem. Thus $\xi=(q-1)\rho+q\xi_1$ with $\xi_1\in X_1$. The
+functor would turn this section into $L(\xi_1)\otimes\nabla(\nu)^{[1]}$, yielding the
+forbidden good $(3,1)$-filtration of $\nabla(22422)$. For $n>5$ apply~\cite[Theorem 2.4.1]{II}
+to the same Levi face. A good $(3,r)$-filtration would induce one for $\nabla(\delta_{5,r})$.
+Finally $\St_r\otimes\nabla(\delta_{n,r})$ has a good filtration by tensor closure. This
+completes Theorem~\ref{thm:threshold}.
+
+\section{Reproducible finite linear algebra}\label{sec:linear}
+
+The accompanying \texttt{verify.py} uses only Python's standard library. It builds its
+matrices from root coordinates over $\mathbb F_p$. Extension of the field does not change
+ranks. The following details specify both the representations and the algorithm, so the
+numerical tests can be implemented independently.
+
+\subsection{The restricted simple quotient}\label{sec:simple}
+
+Take $V=L(x)$ with $x$ restricted. Use lower unitriangular coordinates $L=(l_{ji})$, with
+diagonal one, entries above it zero and $l_{ji}^p=0$ for $j>i$. The coordinate ring is the
+truncated polynomial ring in these variables. Use the basis of $Z(x)$ dual to its coordinate
+monomials, namely
+\[
+ B_m=\prod_{i<j}^{\mathrm{lex}}F_{ij}^{(m_{ij})}\,v_x,\qquad 0\le m_{ij}<p .
+\]
+Indeed in the corresponding ordered product of lower root matrices there are no cross terms.
+If $(i,j)$ precedes $(k,l)$ then $i\le k<l$, so the product of the two matrix units
+$E_{ji}E_{lk}$ vanishes. Coefficient extraction therefore gives precisely the displayed PBW
+basis.
+
+For a lift $u$ of a weight of total $\sum x_i^\circ$, store the vector $v=S^\circ+u-x^\circ$. Its $i$-th component is
+\[
+ (p-1)(N-i)-\sum_{j>i}m_{ij}+\sum_{h<i}m_{hi}.
+\]
+It lies between $0$ and $(N-1)(p-1)$. The first column sum of the exponent array (indexed by
+lower matrix positions) is fixed by $v_1$. The routine \texttt{mons} tries each bounded
+composition of this sum, subtracts it entry by entry from the remaining components and
+recurses one rank lower. This lists every basis element of that weight once. It also explains
+why \texttt{upper} and \texttt{lower\_rank} can stop before a divided power reaches $Np$.
+
+The simple module $L(x)$ is a quotient of $Z(x)$ since a restricted simple remains simple over
+$G_1$. Pull its normalized nondegenerate contravariant form back to $Z(x)$. Its matrix $A_u$
+is obtained by applying the transposed first PBW word to the second and taking the highest
+weight coefficient. This works because the weight $x$ space maps isomorphically onto the
+simple top line and the transpose of $F_{ij}^{(j')}$ is $E_{ij}^{(j')}$. The radical equals
+the kernel of the map to $L(x)$, separately at each weight. Thus $\dim L(x)_u=\rk A_u$. The
+function \texttt{form} applies $A_u$ to many columns at once by traversing PBW words with
+common prefixes. It never needs matrices for the full Steinberg tensor product.
+
+\subsection{Distribution actions in coordinates}\label{sec:distribution}
+
+Here is a derivation of the matrices in \texttt{deriv}, \texttt{links} and \texttt{dp}. Regard
+a linear functional on $Z(x)$ as a polynomial function $f$ of $L$, by evaluating on $L v_x$ in
+the universal truncated coordinate ring. The left action on the dual is given by
+\begin{equation}\label{eq:coordinate}
+ g^{-1}L=L'b,\qquad
+ (g f)(L)=\prod_k b_{kk}^{\,x^\circ_k}\ f(L'),
+\end{equation}
+where $b$ is upper triangular. This is just evaluation on $g^{-1}L v_x$ using the highest line
+character. The decomposition exists for an infinitesimal $g$ and for an upper simple root
+group with arbitrary parameter, since the relevant principal minors are units. Equivalently
+one works in the baby module extended to $G_1B^+$ by its highest line character. This action
+descends to $L(x)$, because the map sending $v_x$ to its rational highest vector intertwines
+the upper Borel as well as $G_1$. We need only first derivatives for negative roots.
+
+For $g=1+tE_{ij}$ and $t^2=0$ put $H=-L^{-1}E_{ij}L$. Comparing coefficients
+in~\eqref{eq:coordinate} gives the change $L H_{\mathrm{strictly\ lower}}$ in $L$ and scalar
+term $\sum_k x^\circ_k H_{kk}$. For $i>j$ the derivative of row $i$ is minus row $j$ and all
+other rows have zero derivative. For $i<j$, use $H_{ab}=-(L^{-1})_{ai} L_{jb}$, expanding the
+inverse as a sum over increasing paths with sign $(-1)^{\text{path length}}$. Acting on
+monomials amounts to changing exponents and multiplying by the exponent of the differentiated
+variable. On the distribution basis the first derivative is the negative transpose. For $0\le
+j<p$ one obtains $E^{(j)}$ or $F^{(j)}$ by successive applications with division by
+$1,\ldots,j$.
+
+For a full simple upper group $g=1+tE_{i,i+1}$, write $d=1-t l_{i+1,i}$.
+In~\eqref{eq:coordinate} the diagonal changes are $d,d^{-1}$, giving a scalar $d^{x_i}$ in
+Dynkin coordinates. The changed lower entries are
+\[
+\begin{aligned}
+ l'_{ih}&=l_{ih}-t l_{i+1,h} && (h<i),\\
+ l'_{ki}&=l_{ki}/d && (k>i),\\
+ l'_{k,i+1}&=d l_{k,i+1}+t l_{ki} && (k>i+1).
+\end{aligned}
+\]
+These identities follow by multiplying out the upper triangular factor with off-diagonal entry
+$-t$. Since $d^p=1$, exponents of $d$ can be reduced modulo $p$, even when negative. Binomial
+expansion followed by coefficient extraction of $t^m$, transpose and multiplication by
+$(-1)^m$ gives the original action of $E_i^{(m)}$. The sign comes from the inverse on the
+dual. Terms with a coordinate exponent $\ge p$ vanish. This computes the higher powers
+in~\eqref{eq:highest} without factorial division at $p$.
+
+\subsection{Rank formulas}\label{sec:rank}
+
+At a weight $y$ use the full PBW space as the column domain. In this paragraph subscripts on
+the form are weight labels. Form the matrices
+\[
+ K_y=\operatorname{stack}_{i,e\ge1}
+     A_{y+p^e\alpha_i} E_i^{(p^e)},\qquad
+ Z_y=A_yD .
+\]
+Both kill the radical of $A_y$. The former has kernel equal to the preimage of $C_y$, and the
+latter represents the map in~\eqref{eq:multiplicity} in the dual space. Hence
+\begin{equation}\label{eq:ranks}
+\begin{aligned}
+ r_y&=\rk Z_y,\\
+ h_y&=\rk\begin{pmatrix}K_y\\ Z_y\end{pmatrix}
+       -\rk K_y,\\
+ g_y&=\rk\begin{pmatrix}Z_y&K_y^{\mathsf t}\\K_y&0\end{pmatrix}
+       -2\rk K_y .
+\end{aligned}
+\end{equation}
+For the last identity reduce $K_y$ by row and column operations to an identity block and
+zeros, making the corresponding transpose changes on the other side. The identity blocks
+supply twice its rank and leave precisely the pairing on the kernel. To compute $f_y$ use
+$Z_{y'}$ and stack the transposes of $E_i^{(p^e)}$ from $y'-p^e\alpha_i$ to $y'$ applied to
+it. This is the contravariant realization of the lowering operators. If
+$h_y=r_y$,~\eqref{eq:maps}--\eqref{eq:restrict} imply $f_y=0$ without this extra calculation.
+
+All elimination is exact. For $p=2$ the code uses binary rows and exclusive or. For $p=3,5$ a
+row has one byte per coefficient. In a matrix action the accumulator is reduced before more
+than $\lfloor(255-(p-1))/(p-1)^2\rfloor$ products can be added to a reduced coefficient. In
+elimination the multiple of a pivot is reduced before adding it. Thus there is no carry
+between coefficients. At the decisive weight the verifier compares the two root orders,
+verifies symmetry of $A_y,Z_y$, checks radical containment and compares the full simple-root
+substitution to repeated derivatives below $p$.
+
+The decisive ranks in~\eqref{eq:witness} also admit a separate elimination check. The function
+\texttt{kernel\_check\_3} stores the positions of $1$ and $-1$ in two disjoint bit masks,
+eliminates from the opposite end of a row, and constructs the restriction of the form without
+a bordered matrix. To see this, reduce rows modulo the row space of $K_a$, setting pivot
+coordinates to zero. This is right multiplication by an idempotent $R$ with column image $\ker
+K_a$, because $K_aR=0$ and $R$ has rank equal to the nullity of $K_a$. The ranks of $Z_aR$ and
+$R^{\mathsf t}Z_aR$ recover $h_a$ and $g_a$. The two computations share the underlying
+matrices. The second checks the rank arithmetic and the restriction step independently.
+
+\newpage
+\subsection{Verification scope}\label{sec:scope}
+
+The program \texttt{verify.py} checks each required linkage list twice, once by choosing
+residues during recursion and once by filtering all bounded partitions of the same degree. It
+recomputes the simple weight spaces, divided-power ranks, Weyl coefficients, projective and
+tilting character subtractions and dimensions. It checks the finite ranks
+yielding~\eqref{eq:extension}, including the removal of the other summands, and the positive
+tests of Section~\ref{sec:boundary}. The script checks the $A_5,p=3$ witness and its complete
+required linkage component. One failing restricted weight suffices there. The proof does not
+use a Jantzen sum computation, a decomposition table or a $p$-Kazhdan--Lusztig formula. In
+particular it makes no extrapolation of a regular character formula to $p<h$. The
+representation-theoretic identities, the Ext arguments and the deductions for Levi subgroups
+and higher kernels are proved in the text.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begingroup
+\small
+\begin{thebibliography}{KN}
+\setlength{\itemsep}{4pt plus 1pt}
+\bibitem[I]{I}
+C.~P. Bendel, D.~K. Nakano, C. Pillen and P. Sobaje,
+\href{https://doi.org/10.1090/ert/608}{On Donkin's tilting module conjecture I: Lowering the prime},
+\emph{Represent. Theory} \textbf{26} (2022), no.~16, 455--497.
+
+\bibitem[II]{II}
+C.~P. Bendel, D.~K. Nakano, C. Pillen and P. Sobaje,
+\href{https://doi.org/10.1112/S0010437X24007115}{On Donkin's tilting module conjecture II: Counterexamples},
+\emph{Compos. Math.} \textbf{160} (2024), no.~6, 1167--1193.
+
+\bibitem[III]{III}
+C.~P. Bendel, D.~K. Nakano, C. Pillen and P. Sobaje,
+\href{https://doi.org/10.1016/j.jalgebra.2023.07.001}{On Donkin's Tilting Module Conjecture III: New generic lower bounds},
+\emph{J. Algebra} \textbf{655} (2024), 95--109.
+
+\bibitem[R]{R}
+C.~P. Bendel, D.~K. Nakano, C. Pillen and P. Sobaje,
+\href{https://doi.org/10.1016/j.jpaa.2026.108314}{Restricting rational modules to Frobenius kernels},
+\emph{J. Pure Appl. Algebra} \textbf{230} (2026), no.~9, 108314.
+
+\bibitem[P]{P}
+C.~P. Bendel, D.~K. Nakano, C. Pillen and P. Sobaje,
+On Donkin's Tilting Module Conjecture IV: New Frontiers,
+\href{https://arxiv.org/abs/2609.13483}{arXiv:2609.13483} (2026).
+
+\bibitem[D]{D}
+S. Donkin, \href{https://doi.org/10.1007/BF02571640}{On tilting modules for algebraic groups},
+\emph{Math. Z.} \textbf{212} (1993), no.~1, 39--60.
+
+\bibitem[J]{J}
+J.~C. Jantzen, \href{https://doi.org/10.1090/surv/107}{\emph{Representations of Algebraic Groups}},
+second edition, Mathematical Surveys and Monographs \textbf{107},
+American Mathematical Society, Providence, RI, 2003.
+
+\bibitem[KN]{KN}
+T. Kildetoft and D.~K. Nakano,
+\href{https://doi.org/10.1016/j.jalgebra.2014.09.030}{On good $(p,r)$-filtrations for rational $G$-modules},
+\emph{J. Algebra} \textbf{423} (2015), 702--725.
+
+\bibitem[Pi]{Pi}
+C. Pillen,
+\href{https://doi.org/10.1080/00927879308824754}{Tensor products of modules with restricted highest weight},
+\emph{Comm. Algebra} \textbf{21} (1993), no.~10, 3647--3661.
+
+\bibitem[S1]{S1}
+P. Sobaje, \href{https://doi.org/10.1090/proc/13926}{On $(p,r)$-filtrations and tilting modules},
+\emph{Proc. Amer. Math. Soc.} \textbf{146} (2018), no.~5, 1951--1961.
+
+\bibitem[S2]{S2}
+P. Sobaje, \href{https://doi.org/10.1007/s00209-020-02576-8}{The Steinberg quotient of a tilting character},
+\emph{Math. Z.} \textbf{297} (2021), nos.~3--4, 1733--1747.
+\end{thebibliography}
+\endgroup
+\end{document}

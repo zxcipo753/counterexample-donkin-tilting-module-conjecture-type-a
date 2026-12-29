@@ -1,0 +1,35 @@
+{
+  "title": "A counterexample to Donkin's tilting module conjecture in type A",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "<p>In characteristic three the indecomposable tilting module of highest weight (4,3,4,3,4) for SL<sub>6</sub> restricts to the first Frobenius kernel as the direct sum of the projective cover of L(0,1,0,1,0) and two copies of the projective cover of L(2,2,0,2,2). Both extra copies have zero Frobenius shift. The same calculation gives a one-dimensional extension group and shows that the costandard module of highest weight (2,2,4,2,2) has no good (3,1)-filtration, although its tensor product with the Steinberg module has a good filtration.</p><p>Both failures persist in type A in every rank at least five and at every Frobenius kernel in characteristic three. The tilting module conjecture holds in ranks at most four at every prime and in rank five at the prime two. The proof compares divided-power operators on individual weight spaces of restricted simple modules.</p>",
+  "keywords": [
+    "tilting modules",
+    "Frobenius kernels",
+    "good filtrations",
+    "algebraic groups",
+    "modular representation theory"
+  ],
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/counterexample-donkin-tilting-module-conjecture-type-a",
+      "scheme": "url",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    }
+  ]
+}
